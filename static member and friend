@@ -1,0 +1,59 @@
+#include <iostream>
+using namespace std;
+
+class Student {
+private:
+    int rollNo;
+    static int count;
+
+public:
+    Student(int r) {
+        rollNo = r;
+        count++;
+    }
+
+    // Static member function
+    static void showCount() {
+        cout << "Total Students: " << count << endl;
+    }
+
+    // Friend function declaration
+    friend void display(Student s);
+
+    // Friend class declaration
+    friend class Teacher;
+};
+
+// Definition of static data member
+int Student::count = 0;
+
+// Friend function
+void display(Student s) {
+    cout << "Roll Number: " << s.rollNo << endl;
+}
+
+// Friend class
+class Teacher {
+public:
+    void show(Student s) {
+        cout << "Teacher can access Roll Number: "
+             << s.rollNo << endl;
+    }
+};
+
+int main() {
+    Student s1(11);
+    Student s2(12);
+
+    // Calling static member function
+    Student::showCount();
+
+    // Calling friend function
+    display(s1);
+
+    // Calling friend class function
+    Teacher t;
+    t.show(s2);
+
+    return 0;
+}
