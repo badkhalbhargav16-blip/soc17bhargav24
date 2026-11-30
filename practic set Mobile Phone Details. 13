@@ -1,0 +1,53 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Mobile
+{
+    string brand;
+    string model;
+    float price;
+    int ram;
+    int storage;
+
+public:
+    void getData()
+    {
+        cout << "Enter Mobile Brand: ";
+        cin >> brand;
+
+        cout << "Enter Mobile Model: ";
+        cin >> model;
+
+        cout << "Enter Mobile Price: ";
+        cin >> price;
+
+        cout << "Enter RAM (GB): ";
+        cin >> ram;
+
+        cout << "Enter Storage (GB): ";
+        cin >> storage;
+    }
+
+    void displayData()
+    {
+        cout << "\n----- MOBILE PHONE DETAILS -----" << endl;
+
+        cout << "Brand: " << brand << endl;
+        cout << "Model: " << model << endl;
+        cout << "Price: Rs. " << price << endl;
+        cout << "RAM: " << ram << " GB" << endl;
+        cout << "Storage: " << storage << " GB" << endl;
+    }
+};
+
+int main()
+{
+    Mobile m1;
+
+    m1.getData();
+    m1.displayData();
+
+    return 0;
+}
